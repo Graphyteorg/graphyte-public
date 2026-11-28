@@ -419,8 +419,10 @@ local function DropFooter(main)
     for _, child in ipairs(main:GetChildren()) do
         if child:IsA("GuiObject") then
             local Size, Position = child.Size, child.Position
-            if Position.Y.Scale == 1 or (Size.X.Offset == 1 and Size.Y.Offset == -21) or (Size.Y.Offset == 1 and Position.Y.Scale == 0 and Position.Y.Offset == TitleBar) then
+            if Position.Y.Scale == 1 then
                 child.Visible = false
+            elseif Size.X.Offset == 1 and Size.Y.Scale == 1 and Size.Y.Offset == -21 then
+                child.Size = UDim2.new(Size.X.Scale, Size.X.Offset, 1, 0)
             elseif child.Size.Y.Scale == 1 and child.Size.Y.Offset == -70 then
                 child.Position = UDim2.new(Position.X.Scale, Position.X.Offset, 0, TitleBar)
                 child.Size = UDim2.new(Size.X.Scale, Size.X.Offset, 1, -TitleBar)
