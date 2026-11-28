@@ -2991,7 +2991,7 @@ function WindowSetup.CreateWindow(library, settings)
         NotifySide       = "Right",
         ShowCustomCursor = false,
         Center           = true,
-        AutoShow         = if settings.AutoShow ~= nil then settings.AutoShow else true,
+        AutoShow         = if settings.AutoShow ~= nil then settings.AutoShow else false,
         Resizable        = false,
         ToggleKeybind    = GetKeyCode(settings.MenuKeybind) or Enum.KeyCode.RightShift,
         Animations       = { ToggleWindow = false, TabSwitch = true, Groupbox = true, Dropdown = true, KeyPicker = true },
@@ -3507,6 +3507,15 @@ function WindowApi:CreateTab(name, icon)
     return NewTab
 end
 
+function WindowApi:Show()
+    if not self.Library.Toggled then self.Library:Toggle(true) end
+    self.Main.Visible = true
+end
+
+function GraphyteUI:Show()
+    if ActiveWindow then ActiveWindow:Show() end
+end
+
 function WindowApi:Notify(title, body)
     self.Library:Notify({ Title = title, Description = body, Time = 5 })
 end
@@ -3714,5 +3723,16 @@ function Unload()
     end
     table.clear(Connections)
 end
+
+GraphyteUI.CreateWidget     = CreateWidget
+GraphyteUI.CreateLabel      = CreateLabel
+GraphyteUI.PlayTween        = PlayTween
+GraphyteUI.AddCarbon        = AddCarbon
+GraphyteUI.AddBrandImage    = AddBrandImage
+GraphyteUI.ApplyMetal       = ApplyMetal
+GraphyteUI.GetRandomName    = GetRandomName
+GraphyteUI.GetImageAsset    = GetImageAsset
+GraphyteUI.TrackConnection  = TrackConnection
+GraphyteUI.LogEvent         = LogEvent
 
 return GraphyteUI
