@@ -388,6 +388,18 @@ local function LoadLibrary()
         return nil, ReadError
     end
     for _, patch in ipairs({
+        {
+            find = [[local cloneref = (cloneref or clonereference or function(instance: any)
+    return instance
+end)]],
+            replace = [[local OriginalCloneRef = cloneref or clonereference
+local cloneref = function(instance: any)
+    if type(OriginalCloneRef) ~= "function" then return instance end
+    local Success, Result = pcall(OriginalCloneRef, instance)
+    if Success and typeof(Result) == "Instance" then return Result end
+    return instance
+end]],
+        },
         { find = 'game:HttpGet("' .. GraphyteUI.Links.LucideIcons .. '")', replace = 'error("icon library disabled")' },
         { find = GraphyteUI.Links.ObsidianMain, replace = GraphyteUI.Links.ObsidianPinned },
     }) do
