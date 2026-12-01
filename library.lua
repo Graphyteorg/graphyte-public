@@ -350,9 +350,12 @@ do
     end
 
     function HubMenu.LoadAutoload()
-        if not HubMenu.ConfigFolder then return end
-        local Hidden = gethui and gethui()
-        if Hidden and Hidden:GetAttribute(HubMenu.IntroSeen) then return end
+        if not HubMenu.ConfigFolder or #HubMenu.ConfigSections == 0 then return end
+        local SeenSuccess, Seen = pcall(function()
+            local Hidden = gethui and gethui()
+            return Hidden and Hidden:GetAttribute(HubMenu.IntroSeen)
+        end)
+        if SeenSuccess and Seen then return end
         local Name = HubMenu.ReadAutoload()
         if not Name then return end
         if HubMenu.ApplyConfig(Name) then LogEvent("autoload config " .. Name .. " applied") end
@@ -493,6 +496,7 @@ local function AddCarbon(panel)
     if not Asset then
         return
     end
+    pcall(function() setidentity(8) end)
     local Weave                  = Instance.new("ImageLabel")
     Weave.Name                   = "Carbon"
     Weave.BorderSizePixel        = 0
@@ -502,6 +506,7 @@ local function AddCarbon(panel)
     Weave.ScaleType              = Enum.ScaleType.Tile
     Weave.TileSize               = UDim2.fromOffset(16, 16)
     Weave.ZIndex                 = 0
+    pcall(function() setidentity(8) end)
     local Corner                 = Instance.new("UICorner")
     Corner.CornerRadius          = UDim.new(0, 8)
     Corner.Parent                = Weave
@@ -518,6 +523,7 @@ local BrandMarkOffset = UDim2.fromOffset(-math.floor(29 * BrandMarkScale + 0.5),
 local BrandWordWidth  = math.floor(BrandWordHeight * 242 / 56 + 0.5)
 
 local function AddMetalGradient(parent)
+    pcall(function() setidentity(8) end)
     local Object    = Instance.new("UIGradient")
     Object.Color    = ColorSequence.new(GraphyteUI.Colors.Metal.top, GraphyteUI.Colors.Metal.bottom)
     Object.Rotation = 90
@@ -529,6 +535,7 @@ local function AddBrandImage(parent, image, size)
     if not Asset then
         return nil
     end
+    pcall(function() setidentity(8) end)
     local Picture                  = Instance.new("ImageLabel")
     Picture.Name                   = "Brand"
     Picture.BackgroundTransparency = 1
@@ -549,10 +556,12 @@ local function AddBrand(label)
         Layout.VerticalAlignment   = Enum.VerticalAlignment.Center
         Layout.Padding             = UDim.new(0, BrandGap)
     end
+    pcall(function() setidentity(8) end)
     local Inset = Instance.new("UIPadding")
     Inset.PaddingLeft = UDim.new(0, BrandInset)
     Inset.PaddingTop              = UDim.new(0, 2)
     Inset.Parent                  = Row
+    pcall(function() setidentity(8) end)
     local Holder                  = Instance.new("Frame")
     Holder.BackgroundTransparency = 1
     Holder.Size                   = UDim2.fromOffset(BrandMarkWidth, BrandMarkHeight)
@@ -688,6 +697,7 @@ do
         Pane, Focus = nil, nil
     end
     local function NewPane()
+        pcall(function() setidentity(8) end)
         local Glass        = Instance.new("Part")
         Glass.Name         = GetRandomName()
         Glass.Anchored     = true
@@ -699,6 +709,7 @@ do
         Glass.Color        = GraphyteUI.Colors.Black
         Glass.Transparency = 1
         Glass.Size         = Vector3.new(1, 1, 0)
+        pcall(function() setidentity(8) end)
         local Mesh         = Instance.new("SpecialMesh")
         Mesh.Name          = "Mesh"
         Mesh.MeshType      = Enum.MeshType.Brick
@@ -816,6 +827,7 @@ do
             return
         end
         Pane               = NewPane()
+        pcall(function() setidentity(8) end)
         Focus              = Instance.new("DepthOfFieldEffect")
         Focus.Name         = GetRandomName()
         Focus.FarIntensity = 0
@@ -847,6 +859,7 @@ do
     end
     function GlassSkin.attach(window, stroke, strokeGradient, glass)
         Main, Rim, RimGradient = window, stroke, strokeGradient
+        pcall(function() setidentity(8) end)
         Sheen                  = Instance.new("Frame")
         Sheen.Name             = GetRandomName()
         Sheen.BorderSizePixel  = 0
@@ -858,6 +871,7 @@ do
         if Corner then
             Corner:Clone().Parent = Sheen
         end
+        pcall(function() setidentity(8) end)
         local Light        = Instance.new("UIGradient")
         Light.Rotation     = 90
         Light.Transparency = NumberSequence.new({
@@ -882,12 +896,14 @@ local function DecorateWindow(library, title, glass)
     for _, edge in ipairs(Main:GetChildren()) do
         if edge:IsA("UIStroke") then edge.Enabled = false end
     end
+    pcall(function() setidentity(8) end)
     local Rim            = Instance.new("UIStroke")
     Rim.Name             = "Rim"
     Rim.Color            = GraphyteUI.Colors.White
     Rim.Thickness        = 1
     Rim.ApplyStrokeMode  = Enum.ApplyStrokeMode.Border
     Rim.Parent           = Main
+    pcall(function() setidentity(8) end)
     local RimGradient    = Instance.new("UIGradient")
     RimGradient.Color    = GraphyteUI.Colors.WindowRim
     RimGradient.Rotation = 90
@@ -913,6 +929,7 @@ local function PlayTween(object, info, goal)
 end
 
 local function CreateWidget(className, properties, parent, round)
+    pcall(function() setidentity(8) end)
     local Object = Instance.new(className)
     Object.Name = GetRandomName()
     if Object:IsA("GuiObject") then
@@ -2664,6 +2681,7 @@ do
     end
 
     local function BuildLoader()
+        pcall(function() setidentity(8) end)
         local Gui          = Instance.new("ScreenGui")
         Gui.Name           = GetRandomName()
         Gui.IgnoreGuiInset = true
@@ -2736,6 +2754,7 @@ do
             Gui.Parent = (gethui and gethui()) or CoreGui
         end)
         if not ParentSuccess then Gui.Parent = PlayerGui end
+        pcall(function() setidentity(8) end)
         local DingSound   = Instance.new("Sound")
         DingSound.Name    = GetRandomName()
         DingSound.SoundId = GetImageAsset(GraphyteUI.Media.Ding) or GraphyteUI.Media.DingFallback
@@ -2743,6 +2762,7 @@ do
         DingSound.Parent  = game:GetService("SoundService")
         local Blur        = nil
         if LoaderGlass then
+            pcall(function() setidentity(8) end)
             Blur        = Instance.new("BlurEffect")
             Blur.Name   = GetRandomName()
             Blur.Size   = 0
@@ -3068,6 +3088,7 @@ function WindowFade.Play(state, shown)
     WindowFade.Finish(state)
     local Main = state.main
     WindowFade.SetVisible(state, true)
+    pcall(function() setidentity(8) end)
     local Fader                  = Instance.new("CanvasGroup")
     Fader.Name                   = GetRandomName()
     Fader.BackgroundTransparency = 1
@@ -3106,6 +3127,7 @@ function WindowSetup.Reveal(reveal)
     if Library.Unloaded then return end
     Main.Position = UDim2.new(0.5, 0, 0.5, 16)
     PlayTween(Main, TweenInfo.new(0.6, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0.5, 0.5) })
+    pcall(function() setidentity(8) end)
     local Holder   = Instance.new("Frame")
     Holder.Name    = GetRandomName()
     Holder.Visible = false
