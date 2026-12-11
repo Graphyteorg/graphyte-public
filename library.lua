@@ -1,4 +1,5 @@
 local TweenService     = game:GetService("TweenService")
+local TextService      = game:GetService("TextService")
 local HttpService      = game:GetService("HttpService")
 local RunService       = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -100,6 +101,10 @@ GraphyteUI.Media = {
     WebhookIcon = {
         file     = "webhook_icon.png",
         png      = "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADAklEQVR4AYyVDbKbMAyEV+RgJScDThbetToT1G8lfsJ7004dWZZWa8k2hgy6tbh5/+v0rNbnHFxEtwKZ71duOTtQxN3IzJH+2lDuDC/6LDUh5ZYylvme7anBq4CDUoySfnUslO8cwV+pfIE7xlBR7JyS1WTmDIiElJ47TGDE7eoqAGOS0vIVOG+vJPQCgRwr0HOIiIGfbSkWuaWmTggztIQx5VQDqo4of+exiiUeMWcFYhIGExaSPiNiVbWQbfq8aVsUBZIwBGaO+5gcqyNVQA+bZNPbht6Zczq7tDBplu2o0E094jETWlNJwm1Uc5adNHnsAoN+qaKP1QM8fAl71dHybsABQHMsGEpxLHAQuwKosQukRgdY7Z4wxyD75cMNgehsWVbKnJB/GkUbjqMMkUPnQ15C6q2lhK1qnwY4UrBVh1obdzfePRZtWoyxgxAXY6by3MHWDh7bbERXYWkPFQtP7DyUPNiQFDHMviyiDd+pueUoBb9kkq4WB7MhXAw0gmG+h72nAORGARiInb1TwFZ+WZ8h5tjXPvN0MX5yVKsxTgEYCFBLaGqDkBnlNOF0MRAijaM570ImbHCkXPkhB17LO7f9OaSCc1TK0kFouNjoFmxA9KNvzipuTvoLAHYIy2xz4+UK8fbibsrlSB34fxcqEbSGxxzP+vEtchgWwj2Qr9fDbyjLAbp2cNJIReC7jt7F4hxQJyglvQPYCG8vmmfAdUPYUwv2JRuf2KS96cmVa4GIwWoqMVkquccuQElW8AStbQpm0vF/iCc5VKOjZVi5F7DuuUzzQzaoOpDgwfLSER8YBtzgfcG9ySMIWm5oOYQYWehRTC4QnV1ubMXDR2/k35ymw2lyu7vNEWG1EICEYCCnIc565ogtY/I5wPDf5/5CQv2QcxYG4h101E5ZFKvxrtZ203+dL3Hf8bsAExHcntgaF7HNDrAQOwwfciGc6+rrKzJzAVae3gI2y+2iqcJyu8Au0Esg0oHTBTmEp+0vLnmHJ0+4kzsI+ZzVBigg2vIHAAD//xx2hMcAAAAGSURBVAMArZRdRmPTfSYAAAAASUVORK5CYII=",
+    },
+    OrderIcon = {
+        file     = "order_icon.png",
+        png      = "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACrklEQVR4AXSV0XEbMQxEgVMjyWdSg2ciVxalMinjcQvJZ9KID36LpajzWeIswcUCBMiTTlpCIyNAPB6fo1aw4O6+odMAVhGAPDjW2HKiW5cEFCyA7EKIAB0bNIDNjB1XxnUSutLbatH2poaex6hJg7geH4I6stdaX6rqBfEuyETPIOcf8w/OBhQBEtyAbIBvVZz5xHN7QnyIqvVM8Asn/FZVZx0c/wNoQCnqAgJwAAEQALmLNxWMOEaPTjzWSpOb3/1oMEsTMrfFnegC0xuFVPxisbhsiR95tGdr3AtCAywoZqinSfSYfBI98xNpFK9LZj5TmdSMJRfxS0Yey48uNNwggz3BKOYG6NODg1gtXLqguER3iVzyuWL9tcb6WyFNN9jVVaAneu+XA9dyyOWUOrmcMR1y5pKH04GpkJRFRHMmSZUwTtV0GOfYzjRi2fe3jguSadAAB9glCZhjpw4BKMBkpkEA+hYopGGDBlqizxCbYdXfhLZXYZPTlEK9PjA0IHJnc6rlTk9SG5Pg7XJQjKHTwNn2zZ2BxQUQwzlYYMXR7M/LfOq4QI/IEm/mqertZG/YWYiHxJtbVR/jKqwquq0429pllVus3AALID8i8idFzk5SmMIRsVKchZcL28W0jklaBUYuGweT15nURSIwvtsXcnnd6xwdDr25anhE5+XKU3wYGU5jDYZLmQxLA4IE8GM2uf6IEUI/Er7oLYUDPHRgjssx4Ds4QZ9BZ4xoRh7yGUc/XCy9VSeXxiUkZYtzF25GEtBk2cE32MbYmf1TUH+p+P/QfJ9wrYJe8cqW11babdaHwB03IENOqyOeefjOY/lKCMUWYuA6P4KcpyXTf0zo0cNRub4BopwIB6IHCi5o72ZQAFEkWwjYctwBGsDYgP0M9gD0RwmE7sK7FHoHAAD///BnXeUAAAAGSURBVAMApRTdN1vTl6gAAAAASUVORK5CYII=",
     },
     DingFallback = "rbxasset://sounds/volume_slider.ogg",
 }
@@ -1079,11 +1084,11 @@ function CardApi:Next()
 end
 
 function CardApi:Header()
-    if not self.Header then
-        self.Header = CreateWidget("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 22), LayoutOrder = 0 }, self.Body)
-        CreateLabel(self.Header, self.Title or "", 14, GraphyteUI.Colors.Scheme.FontColor, Enum.FontWeight.Bold, { Size = UDim2.new(0.5, 0, 1, 0) })
+    if not self.HeaderFrame then
+        self.HeaderFrame = CreateWidget("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 22), LayoutOrder = 0 }, self.Body)
+        CreateLabel(self.HeaderFrame, self.Title or "", 14, GraphyteUI.Colors.Scheme.FontColor, Enum.FontWeight.Bold, { Size = UDim2.new(0.5, 0, 1, 0) })
     end
-    return self.Header
+    return self.HeaderFrame
 end
 
 function CardApi:Pill()
@@ -1179,6 +1184,87 @@ function CardApi:Bar()
     return setmetatable({ Fill = Fill }, BarHandle)
 end
 
+local SlimCardApi = { }
+SlimCardApi.__index = SlimCardApi
+
+local SlimValueHandle = { }
+SlimValueHandle.__index = SlimValueHandle
+
+function SlimValueHandle:Set(value)
+    value = tostring(value)
+    if self.Text == value then return end
+    self.Text = value
+    local Characters = { }
+    for first, last in utf8.graphemes(value) do
+        table.insert(Characters, value:sub(first, last))
+    end
+    for index = 1, math.max(#self.Characters, #Characters) do
+        local Character = Characters[index]
+        local Slot = self.Characters[index]
+        if not Slot then
+            Slot = { Version = 0 }
+            self.Characters[index] = Slot
+        end
+        if not Slot.Frame and Character then
+            local Frame = CreateWidget("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Size = UDim2.fromOffset(0, 38), LayoutOrder = index }, self.Content)
+            Slot.Frame = Frame
+        end
+        if Slot.Character ~= Character then
+            Slot.Version += 1
+            local Version = Slot.Version
+            if Slot.Tween then Slot.Tween:Cancel() end
+            if Slot.Outgoing then Slot.Outgoing:Destroy() Slot.Outgoing = nil end
+            local Previous = Slot.Label
+            Slot.Character = Character
+            Slot.Label = nil
+            if Character then
+                local Width = math.max(1, TextService:GetTextSize(Character, 32, Enum.Font.GothamBold, Vector2.new(1000, 38)).X)
+                Slot.Frame.Size = UDim2.fromOffset(Width, 38)
+                local Label = CreateLabel(Slot.Frame, Character, 32, GraphyteUI.Colors.Scheme.FontColor, Enum.FontWeight.Bold, { Size = UDim2.fromScale(1, 1), Position = UDim2.fromScale(0, self.Ready and 1 or 0), TextXAlignment = Enum.TextXAlignment.Center })
+                Slot.Label = Label
+                if self.Ready then
+                    Slot.Tween = TweenService:Create(Label, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0, 0) })
+                    Slot.Tween:Play()
+                end
+            end
+            if Previous then
+                Slot.Outgoing = Previous
+                TweenService:Create(Previous, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Position = UDim2.fromScale(0, -1) }):Play()
+            end
+            if Previous or not Character then
+                task.delay(0.3, function()
+                    if Slot.Version ~= Version then return end
+                    if Slot.Outgoing then Slot.Outgoing:Destroy() Slot.Outgoing = nil end
+                    if not Slot.Character then
+                        Slot.Frame:Destroy()
+                        Slot.Frame = nil
+                    end
+                end)
+            end
+        end
+    end
+    self.Ready = true
+end
+
+function SlimCardApi:AddValue(title, value)
+    local Index = #self.Values + 1
+    if Index > 1 then
+        CreateWidget("Frame", { BackgroundColor3 = GraphyteUI.Colors.Scheme.OutlineColor, Size = UDim2.fromOffset(1, 38), LayoutOrder = Index * 2 - 2 }, self.Row)
+    end
+    local Cell = CreateWidget("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), LayoutOrder = Index * 2 - 1 }, self.Row)
+    local Viewport = CreateWidget("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, Position = UDim2.fromOffset(4, 0), Size = UDim2.new(1, -8, 0, 38) }, Cell)
+    local Content = CreateWidget("Frame", { BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0), Size = UDim2.fromOffset(0, 38), AutomaticSize = Enum.AutomaticSize.X }, Viewport)
+    CreateWidget("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, SortOrder = Enum.SortOrder.LayoutOrder }, Content)
+    CreateLabel(Cell, tostring(title), 12, GraphyteUI.Colors.Dim, Enum.FontWeight.Medium, { Position = UDim2.fromOffset(4, 40), Size = UDim2.new(1, -8, 0, 18), TextXAlignment = Enum.TextXAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd })
+    table.insert(self.Values, Cell)
+    for _, cell in ipairs(self.Values) do
+        cell.Size = UDim2.new(1 / Index, -(Index - 1) / Index, 1, 0)
+    end
+    local Handle = setmetatable({ Content = Content, Characters = { } }, SlimValueHandle)
+    Handle:Set(value)
+    return Handle
+end
+
 local ConsoleLineHeight, ConsoleTimestampWidth, ConsoleVisible = 18, 64, 14
 
 local LineHandle = { }
@@ -1186,6 +1272,61 @@ LineHandle.__index = LineHandle
 
 function LineHandle:Edit(text)
     self.Label.Text = tostring(text)
+end
+
+function LineHandle:Start()
+    if self.Completed or self.Tween then return end
+    local Gradient = CreateWidget("UIGradient", {
+        Color  = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(155, 155, 155)), ColorSequenceKeypoint.new(0.5, Color3.new(1, 1, 1)), ColorSequenceKeypoint.new(1, Color3.fromRGB(155, 155, 155)) }),
+        Offset = Vector2.new(-1, 0),
+    }, self.Label)
+    self.Gradient = Gradient
+    self.Tween = TweenService:Create(Gradient, TweenInfo.new(1.8, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Offset = Vector2.new(1, 0) })
+    self.Tween:Play()
+end
+
+function LineHandle:Complete()
+    if self.Completed then return end
+    self.Completed = true
+    if self.Tween then self.Tween:Cancel() end
+    if self.Gradient then self.Gradient:Destroy() end
+    for _, child in ipairs(self.Children or { }) do child:Complete() end
+    if self.IsSub or self.Destroying or not self.Row.Parent or not self.Children or #self.Children == 0 then return end
+    local Fold = TweenInfo.new(0.35, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+    self.Row.ClipsDescendants = true
+    PlayTween(self.Row, Fold, { Size = UDim2.new(1, 0, 0, ConsoleLineHeight) })
+    for _, child in ipairs(self.Children) do
+        if child.Label.Parent then PlayTween(child.Label, Fold, { TextTransparency = 1 }) end
+    end
+    if self.StatusLine and self.StatusLine.Parent then PlayTween(self.StatusLine, Fold, { BackgroundTransparency = 1 }) end
+    task.delay(Fold.Time, function()
+        for _, child in ipairs(self.Children) do child.Row:Destroy() end
+        table.clear(self.Children)
+        if self.StatusLine then self.StatusLine:Destroy() self.StatusLine = nil end
+    end)
+end
+
+function LineHandle:AddSubStatus(text, color)
+    text = tostring(text)
+    if self.Completed or self.IsSub or not self.Row.Parent or not text:match("%S") then return end
+    local Index = #self.Children + 1
+    local ChildY = ConsoleLineHeight + (Index - 1) * (ConsoleLineHeight + 2)
+    local LineX = 4
+    local TextX = 14
+    self.Row.Size = UDim2.new(1, 0, 0, ChildY + ConsoleLineHeight)
+    if not self.StatusLine then
+        self.StatusLine = CreateWidget("Frame", { BackgroundColor3 = GraphyteUI.Colors.Dim, Position = UDim2.fromOffset(LineX, ConsoleLineHeight), Size = UDim2.fromOffset(2, 0) }, self.Row, 1)
+    end
+    self.StatusLine.Size = UDim2.fromOffset(2, ChildY - 2)
+    local Row = CreateWidget("Frame", { BackgroundTransparency = 1, Position = UDim2.fromOffset(TextX, ChildY), Size = UDim2.new(1, -TextX - ConsoleTimestampWidth - 4, 0, ConsoleLineHeight) }, self.Row)
+    local Label = CreateLabel(Row, text, 12, color or GraphyteUI.Colors.Dim, Enum.FontWeight.Medium, { Size = UDim2.fromScale(1, 1), TextTruncate = Enum.TextTruncate.AtEnd })
+    local Child = setmetatable({ Label = Label, Row = Row, IsSub = true }, LineHandle)
+    table.insert(self.Children, Child)
+    Row.Destroying:Connect(function() Child:Complete() end)
+    task.defer(function()
+        if self.Console.Scroll.Parent then self.Console.Scroll.CanvasPosition = Vector2.new(0, self.Console.Scroll.AbsoluteCanvasSize.Y) end
+    end)
+    return Child
 end
 
 local ConsoleHandle = { }
@@ -1197,16 +1338,24 @@ function ConsoleHandle:Log(text, color)
     self.Order += 1
     local Stamp = os.date("%I:%M %p"):gsub("^0", "")
     local Row = CreateWidget("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, ConsoleLineHeight), LayoutOrder = self.Order }, self.Scroll)
-    CreateLabel(Row, Stamp, 12, GraphyteUI.Colors.Dim, Enum.FontWeight.SemiBold, { Size = UDim2.fromOffset(ConsoleTimestampWidth, ConsoleLineHeight) })
+    CreateLabel(Row, Stamp, 12, GraphyteUI.Colors.Dim, Enum.FontWeight.SemiBold, { AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.fromOffset(ConsoleTimestampWidth, ConsoleLineHeight), TextXAlignment = Enum.TextXAlignment.Right })
     local Label = CreateLabel(Row, text, 12, color or GraphyteUI.Colors.Scheme.FontColor, Enum.FontWeight.Medium, {
-        Position     = UDim2.fromOffset(ConsoleTimestampWidth + 4, 0),
         Size         = UDim2.new(1, -ConsoleTimestampWidth - 4, 0, ConsoleLineHeight),
         TextTruncate = Enum.TextTruncate.AtEnd,
     })
     task.defer(function()
         self.Scroll.CanvasPosition = Vector2.new(0, self.Scroll.AbsoluteCanvasSize.Y)
     end)
-    return setmetatable({ Label = Label }, LineHandle)
+    local Line = setmetatable({ Label = Label, Row = Row, Console = self, Children = { } }, LineHandle)
+    Row.Destroying:Connect(function() Line.Destroying = true Line:Complete() end)
+    return Line
+end
+
+function ConsoleHandle:Status(text, color)
+    local Status = self:Log(text, color)
+    if not Status then return end
+    Status:Start()
+    return Status
 end
 
 function ConsoleHandle:Clear()
@@ -1364,6 +1513,130 @@ function Controls.StartSliderDrag(slider)
         Drag.Moved:Disconnect()
         Drag.Ended:Disconnect()
     end)
+end
+
+local ReorderableListApi = { }
+ReorderableListApi.__index = ReorderableListApi
+
+function ReorderableListApi:GetOrder()
+    local Order = { }
+    for _, row in ipairs(self.Rows) do table.insert(Order, row.Value) end
+    return Order
+end
+
+function ReorderableListApi:Move(from, to)
+    if type(from) ~= "number" or type(to) ~= "number" or from % 1 ~= 0 or to % 1 ~= 0 or from < 1 or to < 1 or from > #self.Rows or to > #self.Rows or from == to then return false end
+    local Row = table.remove(self.Rows, from)
+    table.insert(self.Rows, to, Row)
+    for index, row in ipairs(self.Rows) do
+        row.Frame.LayoutOrder = index
+        row.Number.Text = tostring(index)
+        row.Up.TextTransparency = index == 1 and 0.65 or 0
+        row.Down.TextTransparency = index == #self.Rows and 0.65 or 0
+    end
+    if self.OnChange then self.OnChange(self:GetOrder()) end
+    return true
+end
+
+function ReorderableListApi:UpdateDrag(drag, position)
+    local Offset = position - drag.Start
+    if not drag.Ghost and Offset.Magnitude < 4 then return end
+    if not drag.Ghost then
+        local Screen = drag.Row.Frame:FindFirstAncestorOfClass("ScreenGui")
+        if not Screen then return end
+        local Frame = drag.Row.Frame
+        drag.Origin = Frame.AbsolutePosition
+        drag.Placeholder = CreateWidget("Frame", { BackgroundColor3 = GraphyteUI.Colors.Scheme.AccentColor, BackgroundTransparency = 0.9, Size = Frame.Size, LayoutOrder = Frame.LayoutOrder }, self.Body, 6)
+        CreateWidget("UIStroke", { Color = GraphyteUI.Colors.Scheme.AccentColor, Transparency = 0.35, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, drag.Placeholder)
+        drag.Ghost = Frame:Clone()
+        drag.Ghost.Size = UDim2.fromOffset(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y)
+        drag.Ghost.Position = UDim2.fromOffset(drag.Origin.X, drag.Origin.Y)
+        drag.Ghost.BackgroundColor3 = GraphyteUI.Colors.RowHover
+        drag.Ghost.ZIndex = 1000
+        for _, child in ipairs(drag.Ghost:GetDescendants()) do
+            if child:IsA("GuiObject") then
+                child.ZIndex = 1001
+                child.Active = false
+            end
+        end
+        drag.Ghost.Parent = Screen
+        Frame.Visible = false
+    end
+    drag.Ghost.Position = UDim2.fromOffset(drag.Origin.X + Offset.X, drag.Origin.Y + Offset.Y)
+    local Target = 1
+    for _, candidate in ipairs(self.Rows) do
+        if candidate ~= drag.Row and position.Y > candidate.Frame.AbsolutePosition.Y + candidate.Frame.AbsoluteSize.Y / 2 then Target += 1 end
+    end
+    drag.Target = Target
+    local Ordered = { }
+    for _, candidate in ipairs(self.Rows) do if candidate ~= drag.Row then table.insert(Ordered, candidate) end end
+    table.insert(Ordered, Target, drag.Row)
+    for index, candidate in ipairs(Ordered) do
+        if candidate == drag.Row then drag.Placeholder.LayoutOrder = index else candidate.Frame.LayoutOrder = index end
+    end
+end
+
+function ReorderableListApi:EndDrag(cancelled)
+    local Drag = self.Drag
+    if not Drag then return end
+    self.Drag = nil
+    Drag.Moved:Disconnect()
+    Drag.Ended:Disconnect()
+    Drag.Destroying:Disconnect()
+    if Drag.Ghost then Drag.Ghost:Destroy() end
+    if Drag.Placeholder then Drag.Placeholder:Destroy() end
+    for index, row in ipairs(self.Rows) do row.Frame.LayoutOrder = index end
+    if not cancelled then
+        Drag.Row.Frame.Visible = true
+        Drag.Row.Grip.TextColor3 = GraphyteUI.Colors.Dim
+        local From = table.find(self.Rows, Drag.Row)
+        if Drag.Target and From then self:Move(From, Drag.Target) end
+    end
+end
+
+function ReorderableListApi:StartDrag(row, input)
+    local IsTouch = input.UserInputType == Enum.UserInputType.Touch
+    if self.Drag or (not IsTouch and input.UserInputType ~= Enum.UserInputType.MouseButton1) then return end
+    local Inset = View.ignoreInset and Vector2.zero or game:GetService("GuiService"):GetGuiInset()
+    local Start = IsTouch and Vector2.new(input.Position.X, input.Position.Y) - Inset or GetGuiMouse()
+    local Drag = { Row = row, Start = Start }
+    self.Drag = Drag
+    row.Grip.TextColor3 = GraphyteUI.Colors.Scheme.FontColor
+    Drag.Moved = UserInputService.InputChanged:Connect(function(changed)
+        if (IsTouch and changed ~= input) or (not IsTouch and changed.UserInputType ~= Enum.UserInputType.MouseMovement) then return end
+        local Position = IsTouch and Vector2.new(changed.Position.X, changed.Position.Y) - Inset or GetGuiMouse()
+        self:UpdateDrag(Drag, Position)
+    end)
+    Drag.Ended = UserInputService.InputEnded:Connect(function(ended)
+        if (IsTouch and ended ~= input) or (not IsTouch and ended.UserInputType ~= Enum.UserInputType.MouseButton1) then return end
+        local Position = IsTouch and Vector2.new(ended.Position.X, ended.Position.Y) - Inset or GetGuiMouse()
+        self:UpdateDrag(Drag, Position)
+        self:EndDrag(false)
+    end)
+    Drag.Destroying = row.Frame.Destroying:Connect(function() self:EndDrag(true) end)
+end
+
+function ReorderableListApi:AddItem(value)
+    local Index = #self.Rows + 1
+    local Row = { Value = value }
+    Row.Frame = CreateWidget("Frame", { BackgroundColor3 = GraphyteUI.Colors.Row, Size = UDim2.new(1, 0, 0, 34), LayoutOrder = Index }, self.Body, 6)
+    AddEdge(Row.Frame)
+    Row.Grip = CreateWidget("TextButton", { BackgroundTransparency = 1, Text = "≡", TextSize = 20, TextColor3 = GraphyteUI.Colors.Dim, FontFace = GetFont(Enum.FontWeight.Medium), AutoButtonColor = false, Size = UDim2.fromOffset(30, 34) }, Row.Frame)
+    Row.Number = CreateLabel(Row.Frame, tostring(Index), 12, GraphyteUI.Colors.Dim, Enum.FontWeight.SemiBold, { Position = UDim2.fromOffset(30, 0), Size = UDim2.fromOffset(28, 34), TextXAlignment = Enum.TextXAlignment.Center })
+    CreateLabel(Row.Frame, value, 13, GraphyteUI.Colors.Scheme.FontColor, Enum.FontWeight.Medium, { Position = UDim2.fromOffset(64, 0), Size = UDim2.new(1, -142, 1, 0), TextTruncate = Enum.TextTruncate.AtEnd })
+    Row.Up = CreateWidget("TextButton", { BackgroundTransparency = 1, Text = "↑", TextSize = 18, TextColor3 = GraphyteUI.Colors.Scheme.FontColor, TextTransparency = Index == 1 and 0.65 or 0, FontFace = GetFont(Enum.FontWeight.Medium), AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -38, 0, 0), Size = UDim2.fromOffset(32, 34) }, Row.Frame)
+    Row.Down = CreateWidget("TextButton", { BackgroundTransparency = 1, Text = "↓", TextSize = 18, TextColor3 = GraphyteUI.Colors.Scheme.FontColor, FontFace = GetFont(Enum.FontWeight.Medium), AutoButtonColor = false, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -6, 0, 0), Size = UDim2.fromOffset(32, 34) }, Row.Frame)
+    table.insert(self.Rows, Row)
+    Row.Up.MouseButton1Click:Connect(function()
+        local From = table.find(self.Rows, Row)
+        if From then self:Move(From, From - 1) end
+    end)
+    Row.Down.MouseButton1Click:Connect(function()
+        local From = table.find(self.Rows, Row)
+        if From then self:Move(From, From + 1) end
+    end)
+    Row.Grip.InputBegan:Connect(function(input) self:StartDrag(Row, input) end)
+    for index, entry in ipairs(self.Rows) do entry.Down.TextTransparency = index == #self.Rows and 0.65 or 0 end
 end
 
 local function AddSlider(list, label, min, max, step, value, suffix, onChange)
@@ -3655,6 +3928,18 @@ function SectionApi:CreateChoice(label, options, default, onChange)
     AddChoice(self.Section, label, options, default, onChange)
 end
 
+function SectionApi:AddReorderableList(items, onChange)
+    assert(type(items) == "table", "items must be an array of strings")
+    assert(onChange == nil or type(onChange) == "function", "onChange must be a function")
+    for _, item in ipairs(items) do assert(type(item) == "string", "items must be an array of strings") end
+    local Body = NewCardBody(self.Section, table.concat(items, " "))
+    local List = setmetatable({ Body = Body, Rows = { }, OnChange = onChange }, ReorderableListApi)
+    for _, item in ipairs(items) do List:AddItem(item) end
+    return List
+end
+
+SectionApi.AddReordableList = SectionApi.AddReorderableList
+
 function SectionApi:CreateLabel(text)
     local _, Tile = NewRow(self.Section, text, false)
     return Tile
@@ -3671,6 +3956,13 @@ end
 function SectionApi:CreateCard(title)
     local Body = NewCardBody(self.Section, title)
     return setmetatable({ Section = self.Section, Body = Body, Title = title, Order = 0 }, CardApi)
+end
+
+function SectionApi:CreateSlimCard()
+    local Body = NewCardBody(self.Section)
+    local Row = CreateWidget("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 58) }, Body)
+    CreateWidget("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, Row)
+    return setmetatable({ Row = Row, Values = { } }, SlimCardApi)
 end
 
 function SectionApi:CreateConsole(options)
